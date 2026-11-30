@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not allowed{% endblock %}
+{% block content %}
+<div class="panel center"><h1>🔒 Not your shelf</h1><p class="muted">Only the owner of a listing can change or delete it.</p>
+<a class="btn" href="{% url 'catalog' %}">Back to catalog</a></div>
+{% endblock %}

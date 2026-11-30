@@ -1,0 +1,12 @@
+<article class="card">
+  <a class="cover" href="{{ b.get_absolute_url }}" style="--h:{{ b.spine_hue }}">
+    <span class="cover-title">{{ b.title }}</span>
+    <span class="cover-author">{{ b.author }}</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><span class="badge {{ b.status }}">● {{ b.get_status_display }}</span><span class="tag">{{ b.get_mode_display }}</span></div>
+    <h3><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></h3>
+    <p class="muted">{{ b.author }} · Ed. {{ b.edition }}</p>
+    <p class="owner">{% include "_avatar.html" with p=b.owner.profile cls="xs" %} {{ b.owner.username }}</p>
+  </div>
+</article>

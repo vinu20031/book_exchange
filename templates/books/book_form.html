@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ heading }}</h1>
+  <form method="post" class="form" id="book-form">
+    {% csrf_token %}{% include "_form_fields.html" %}
+    <div class="actions"><button class="btn">Save</button>
+    <a class="linkbtn" href="{% if book %}{{ book.get_absolute_url }}{% else %}{% url 'catalog' %}{% endif %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

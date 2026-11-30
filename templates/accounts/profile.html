@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="panel profile">
+  {% include "_avatar.html" with p=user.profile cls="xl" %}
+  <div><h1>{{ user.username }}</h1><p class="muted">{{ user.email }}</p>
+  {% if user.profile.bio %}<p>{{ user.profile.bio }}</p>{% endif %}
+  {% if user.profile.residence %}<p class="muted">🏠 {{ user.profile.residence }}</p>{% endif %}
+  <p><b>{{ listed }}</b> listed · <b>{{ requests_made }}</b> requests made</p>
+  <a class="btn" href="{% url 'profile_edit' %}">Edit profile &amp; photo</a></div>
+</section>
+{% if my_books %}<h2>Recently listed</h2><div class="grid">{% for b in my_books %}{% include "books/_book_card.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

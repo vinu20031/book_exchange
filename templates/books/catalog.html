@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Catalog{% endblock %}
+{% block content %}
+{% if not filtered and page_obj.number == 1 %}
+<section class="hero">
+  <h1>Swap pages, <em>not</em> money.</h1>
+  <p>Textbooks, reference manuals and exam guides from your neighbours — borrow what you need, share what you don't.</p>
+  <div class="stats">
+    <div><b>{{ stats.books }}</b><span>books listed</span></div>
+    <div><b>{{ stats.available }}</b><span>available now</span></div>
+    <div><b>{{ stats.members }}</b><span>members</span></div>
+  </div>
+</section>
+{% endif %}
+
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search title, author or ISBN…">
+  <select name="category"><option value="">All types</option>
+    {% for v, l in categories %}<option value="{{ v }}" {% if v == category %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="status"><option value="">Any status</option>
+    {% for v, l in statuses %}<option value="{{ v }}" {% if v == status %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <button class="btn">Search</button>
+  {% if filtered %}<a class="linkbtn" href="{% url 'catalog' %}">Clear</a>{% endif %}
+</form>
+
+{% if page_obj.object_list %}
+<div class="grid">{% for b in page_obj %}{% include "books/_book_card.html" %}{% endfor %}</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pager" aria-label="Pagination">
+  {% if page_obj.has_previous %}<a href="?{{ qs }}page={{ page_obj.previous_page_number }}">← Previous</a>{% else %}<span class="off">← Previous</span>{% endif %}
+  {% for n in page_range %}
+    {% if n == ellipsis %}<span class="off">…</span>
+    {% elif n == page_obj.number %}<span class="current">{{ n }}</span>
+    {% else %}<a href="?{{ qs }}page={{ n }}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}<a href="?{{ qs }}page={{ page_obj.next_page_number }}">Next →</a>{% else %}<span class="off">Next →</span>{% endif %}
+</nav>
+<p class="muted center">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} books</p>
+{% endif %}
+{% else %}
+<div class="panel center"><h2>Nothing on the shelf yet 📭</h2><p class="muted">No books match. Try another search, or be the first to list one.</p>
+<a class="btn" href="{% url 'book_create' %}">List a book</a></div>
+{% endif %}
+{% endblock %}

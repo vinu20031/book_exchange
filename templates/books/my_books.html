@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My shelf{% endblock %}
+{% block content %}
+<h1>My shelf</h1>
+<section class="panel"><h2>Requests waiting for you ({{ incoming|length }})</h2>
+{% for r in incoming %}
+  <div class="reqrow"><span>{% include "_avatar.html" with p=r.requester.profile cls="xs" %} <b>{{ r.requester.username }}</b> wants
+    <a href="{{ r.book.get_absolute_url }}">{{ r.book.title }}</a> — “{{ r.message }}”</span>
+    <span class="actions">
+      <form method="post" action="{% url 'respond_request' r.pk 'accept' %}">{% csrf_token %}<button class="btn small">Accept</button></form>
+      <form method="post" action="{% url 'respond_request' r.pk 'decline' %}">{% csrf_token %}<button class="btn small danger">Decline</button></form>
+    </span></div>
+{% empty %}<p class="muted">No pending requests.</p>{% endfor %}</section>
+
+<h2>My listings ({{ books|length }})</h2>
+{% if books %}<div class="grid">{% for b in books %}{% include "books/_book_card.html" %}{% endfor %}</div>
+{% else %}<p class="muted">You haven't listed anything yet. <a href="{% url 'book_create' %}">List your first book →</a></p>{% endif %}
+
+<section class="panel"><h2>Books I've requested</h2>
+{% for r in outgoing %}<div class="reqrow"><span><a href="{{ r.book.get_absolute_url }}">{{ r.book.title }}</a> from {{ r.book.owner.username }}</span>
+<span class="badge {{ r.status }}">{{ r.get_status_display }}</span></div>
+{% empty %}<p class="muted">Nothing requested yet.</p>{% endfor %}</section>
+{% endblock %}
